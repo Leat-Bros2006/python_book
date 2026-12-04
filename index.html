@@ -681,21 +681,8 @@ score += <span class="t-num">15</span>   <span class="t-com"># បូកបន�
 <span class="t-tag">print</span>(<span class="t-str">f"និទ្ទេស៖ {grade} ({status_exam}) | ប្រភេទថ្ងៃ៖ {day_type}"</span>)</pre>
                 </div>
 
-                <p class="step-heading">4. Output (លទ្ធផលនៅលើ Terminal):</p>
-                <div class="browser-window">
-                    <div class="browser-header">
-                        <div class="browser-dots"><span class="browser-dot dot-red"></span><span
-                                class="browser-dot dot-yellow"></span><span class="browser-dot dot-green"></span></div>
-                        <div class="browser-url-bar">Terminal: python conditions.py</div>
-                    </div>
-                    <div class="browser-canvas"
-                        style="background:#0F172A; color:#4ADE80; font-family:monospace; font-size:0.82rem;">
-                        និទ្ទេស៖ B (ជាប់) | ប្រភេទថ្ងៃ៖ ថ្ងៃចុងសប្តាហ៍ (Weekend)
-                    </div>
-                </div>
-
                 <div class="summary-box">
-                    <strong>5. Summary (សង្ខេបមេរៀន)៖</strong> ប្រើ <code class="ic">if-elif-else</code>
+                    <strong>4. Summary (សង្ខេបមេរៀន)៖</strong> ប្រើ <code class="ic">if-elif-else</code>
                     សម្រាប់លក្ខខណ្ឌទូទៅ ប្រើ Shorthand ពេលចង់កំណត់តម្លៃរហ័សក្នុង ១ បន្ទាត់ និងប្រើ <code
                         class="ic">match-case</code> ពេលពិនិត្យតម្លៃ Option ច្រើនស្អាតនិងងាយអាន (សញ្ញា <code
                         class="ic">|</code> មានន័យថា "ឬ")។
@@ -1308,26 +1295,30 @@ tags.add(<span class="t-str">"api"</span>)
 
                 <p class="step-heading">3. Syntax (ទម្រង់កូដ):</p>
                 <div class="code-box">
-                    <pre><span class="t-tag">with</span> <span class="t-tag">open</span>(<span class="t-str">"note.txt"</span>, <span class="t-str">"w"</span>, encoding=<span class="t-str">"utf-8"</span>) <span class="t-tag">as</span> f: f.write(<span class="t-str">"សួស្តី Python\n"</span>) <span class="t-com"># "w" សរសេរថ្មី</span>
-<span class="t-tag">with</span> <span class="t-tag">open</span>(<span class="t-str">"note.txt"</span>, <span class="t-str">"a"</span>, encoding=<span class="t-str">"utf-8"</span>) <span class="t-tag">as</span> f: f.write(<span class="t-str">"រៀន File Handling"</span>) <span class="t-com"># "a" បន្ថែម</span>
-<span class="t-tag">with</span> <span class="t-tag">open</span>(<span class="t-str">"note.txt"</span>, <span class="t-str">"rt"</span>, encoding=<span class="t-str">"utf-8"</span>) <span class="t-tag">as</span> f: <span class="t-tag">print</span>(f.read()) <span class="t-com"># "r" + "t" អានអក្សរ</span>
-<span class="t-tag">with</span> <span class="t-tag">open</span>(<span class="t-str">"note.txt"</span>, <span class="t-str">"rb"</span>) <span class="t-tag">as</span> f: <span class="t-tag">print</span>(f.read(<span class="t-num">6</span>)) <span class="t-com"># "rb" អានជា Binary (Bytes)</span></pre>
+                    <pre><span class="t-com"># 1. "x" បង្កើតឯកសារថ្មីសុទ្ធ (Error បើមានរួចហើយ)</span>
+<span class="t-tag">with</span> <span class="t-tag">open</span>(<span class="t-str">"new.txt"</span>, <span class="t-str">"x"</span>, encoding=<span class="t-str">"utf-8"</span>) <span class="t-tag">as</span> f:
+    f.write(<span class="t-str">"ឯកសារថ្មី"</span>)
+
+<span class="t-com"># 2. "w" សរសេរថ្មី (លុបទិន្នន័យចាស់) និង "a" សរសេរបន្ថែមពីខាងចុង</span>
+<span class="t-tag">with</span> <span class="t-tag">open</span>(<span class="t-str">"note.txt"</span>, <span class="t-str">"w"</span>, encoding=<span class="t-str">"utf-8"</span>) <span class="t-tag">as</span> f:
+    f.write(<span class="t-str">"សួស្តី Python\n"</span>)
+
+<span class="t-tag">with</span> <span class="t-tag">open</span>(<span class="t-str">"note.txt"</span>, <span class="t-str">"a"</span>, encoding=<span class="t-str">"utf-8"</span>) <span class="t-tag">as</span> f:
+    f.write(<span class="t-str">"រៀន File Handling"</span>)
+
+<span class="t-com"># 3. "r" និង "t" អានឯកសារអក្សរ (Text Mode)</span>
+<span class="t-tag">with</span> <span class="t-tag">open</span>(<span class="t-str">"note.txt"</span>, <span class="t-str">"rt"</span>, encoding=<span class="t-str">"utf-8"</span>) <span class="t-tag">as</span> f:
+    <span class="t-tag">print</span>(f.read())
+
+<span class="t-com"># 4. "b" អានជា Binary (Bytes) និង "+" អានផង សរសេរផង ("r+")</span>
+<span class="t-tag">with</span> <span class="t-tag">open</span>(<span class="t-str">"note.txt"</span>, <span class="t-str">"rb"</span>) <span class="t-tag">as</span> f:
+    <span class="t-tag">print</span>(f.read(<span class="t-num">6</span>))
+
+<span class="t-tag">with</span> <span class="t-tag">open</span>(<span class="t-str">"note.txt"</span>, <span class="t-str">"r+"</span>, encoding=<span class="t-str">"utf-8"</span>) <span class="t-tag">as</span> f:
+    data = f.read()
+    f.write(<span class="t-str">"\nបន្ថែមដោយ r+"</span>)</pre>
                 </div>
 
-                <p class="step-heading">4. Output (លទ្ធផលនៅលើ Terminal):</p>
-                <div class="browser-window">
-                    <div class="browser-header">
-                        <div class="browser-dots"><span class="browser-dot dot-red"></span><span
-                                class="browser-dot dot-yellow"></span><span class="browser-dot dot-green"></span></div>
-                        <div class="browser-url-bar">Terminal: python file_demo.py</div>
-                    </div>
-                    <div class="browser-canvas"
-                        style="background:#0F172A; color:#4ADE80; font-family:monospace; font-size:0.82rem;">
-                        <div>សួស្តី Python</div>
-                        <div>រៀន File Handling</div>
-                        <div style="color:#38BDF8;">b'\xe1\x9e\x9f\xe1\x9e\xbd'</div>
-                    </div>
-                </div>
 
                 <div class="summary-box">
                     <strong>5. Summary (សង្ខេបមេរៀន)៖</strong> ត្រូវប្រើ <code class="ic">with open()</code> ជាមួយ <code
@@ -1359,7 +1350,8 @@ tags.add(<span class="t-str">"api"</span>)
 
                 <p class="step-heading">2. មុខងារ និងធាតុផ្សំសំខាន់ៗ:</p>
                 <ul class="step-list" style="margin-bottom: 4px;">
-                    <li><code class="ic">class ClassName:</code> <strong>(ពុម្ពគំរូ)៖</strong> សម្រាប់បង្កើតពុម្ពគំរូ (សរសេរអក្សរធំដើមពាក្យ ឬ PascalCase)។</li>
+                    <li><code class="ic">class ClassName:</code> <strong>(ពុម្ពគំរូ)៖</strong> សម្រាប់បង្កើតពុម្ពគំរូ
+                        (សរសេរអក្សរធំដើមពាក្យ ឬ PascalCase)។</li>
                     <li><code class="ic">obj = ClassName()</code> <strong>(Object / Instance)៖</strong>
                         វត្ថុពិតប្រាកដដែលបង្កើតចេញពី Class។</li>
                     <li><code class="ic">__init__(self, ...)</code> <strong>(Constructor)៖</strong>

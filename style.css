@@ -686,6 +686,11 @@ code.ic {
     color: var(--primary-dark);
 }
 
+code, pre, .ic, .code-box pre {
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
+}
+
 
 /* =========================================
    RESPONSIVE DESIGN (TABLET & MOBILE)
